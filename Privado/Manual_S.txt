@@ -1,0 +1,36 @@
+TRADUCTOR DE ESPANOL LA INGLES USAS : trans -b "la palabra o la frase" 
+---------------------------------------------------------------------------
+COMPRESION : gzip : gzip ~/asdasd/texto_a_compimir.txt <---este deasparese, aparese este --> texto_a_comprimir.txt.gz
+TRUCO : si queres que no desaparesca el origuinal le pones -k
+---------------------------------------------------------------------------
+TUBERIAS
+
+|--------------------------------------------------------------------------------------------------------------
+ -- > ESTO ES UNA TUBERIA---->  | COMAANDO A= PRoCESO DE MATERIA prima| COMANDO B = DA EL RESULTADO en pantalla  
+|--------------------------------------------------------------------------------------------------------------
+
+queremos saber cuantas lineas tiene usuarios.txt.gz = pero no podemosporque wc -l no puede ver archivos comprimidos
+
+1) zcat ~/root/Documentos/UTN/usuarios.txt.gz (Sacamos el text olimpio por el tubo
+2)| wc -l (Resibe el tecto cuenta ls linas ) y las muestra en pantalla
+zcat ~/rooot/Documentos/UTN/usuarios.txt.gz | wc -l 
+-------------------------------------------------------
+quemos buscar un usuario oaarchivo y contar cuantos hay
+
+grep "admin" ~/Documentos/UTN/usuarios.txt (FILTRA Y SACA SOLO LAS LINEAS DE LOS ADMINISTRADORES)
+|wc -l (CUENTACUANTAS LINEAS PASARON POR EL FILTRO)
+
+grep "admin" ~/Documentos/UTN/usuarios.txt | wc -l
+-----------------------------------------------------
+IMPORTANTISIMO V EL MANUAL DE UN COMADO PARA BUSCAR UNA PLABRA CLAVE
+
+man gzip (SACA TODO EL MANUAL POR EL TUBO)
+| grep "\-k" (TE MUESTRA SOLO LAS LINEAS DEL MANUAL QUE MENCIONAN ESA OPCION)
+man gzip | grep "\-k" 
+-----------------------------------------------------
+LIMPIEZA DE ALGUN ARCHIVO QUE QUEDE ENGANCHADO EN LA MEMORIA
+
+losetup -D
+find / -name "*el nombre delarchivo*" 2>/dev/null 
+rm [pegamos toda la ruta de donde esta]
+

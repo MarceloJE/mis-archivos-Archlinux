@@ -1,0 +1,55 @@
+PUNTO1
+CREEMOS UNA COPIA DE ALGUN ARCHIVO GRANDE PARA DARN CUENTA DE COMO SE COMPRIME 
+cp /etc/services ~/root/Documentos/UTN/Txto_largo.txt    <----ESO ES UNA COPIA A ESA RUTA 
+-------------------------------------
+AHORA CREAMOS UNA COPIA COMPRIMIDA 
+
+gzip -k -f ~/root/Documentos/UTN/Texto_largo.txt , estova a quedar asi Texto_largo.txt.gz mas el origuinal
+-------------------------------------
+AHORA MIREMOS, 
+cat /Docuemtos/UTN/Texto_largo.gz <-- no se ve esta cerrado
+zcat  | ahora se ve, pero entero
+zless | se ve paguina por paguina
+---------------------------------------------------
+DESCOMPRESION TIPO A y TIPO B
+A) comando directo   gunzip ~/Documentos/UTN/Texto_largo.txt.gz <- aldescomprimirse desapre el gz
+B) uso de parametros gzip -d ~/Documentos/UTN/Texto_largo.txt.gz
+--------------------------------------------------
+PUNTO 2 : uso de less y zless
+less ~/Documentos/UTN/Texto_largo.txt <- no carga todo el archiv, protege la RAM
+less ~/Documentos/UTN/Texto_largo.txt.gz <- lo mis mo pero mira el archivo comprimido en .gz
+-------------
+PUNTO 3
+man algo, es la ayuda dl programa, ejemplo,  aman gzip: aparese todo el manual
+--------------
+PUNTO 4
+lecturas
+head : cabesera lees las lineas que queremos ejemplo > head -n 5 ~/Documentos/UTN/Texto_largo.txr
+tail: lees las lineas  abajo  ejemplo : tail -n 5 ~/Documentos/UTN/Texto_largo.txt
+--------------
+PUNTO 5
+wc : audita archivos de texto, dice cuantas lineas , cuantas palabras o caracteres tiene un documento
+wc -l archivo > CUENTA UNICAMENTE LAS LNEAS, ES EL MAS USADO
+wc -w archivo > CUENTA LAS PALABRAS 
+wc -c archivo > cuentas los caracteres o bytes
+---------------------------
+PUNTO 6: DIFF
+COMPARACION DE ARCHIVOS, son vitales para la revision de archivos de configuracion, ejemplo
+esto es la creacion de un archivo origuinal:
+echo -e "Linea 1 \nlinea 2\nlinea 3" > ~/Documentos/UTN/archivo1.txt  <- lo vamos a crear y enviar a esa direccion
+creamos una copia modificada
+echo -e "Linea 1\nlinea MODIFICADA\nlinea 3" > ~/Documentos/UTN/archivo2.txt
+COMPARACION DE ESTA MANERA ES COM OSE REALIZA\
+diff ~/Documentos/UTN/archivo1.txt ~/Documentos/UTN/archivo2.txt
+------------------------
+PUNTO 7 : BUSQUEDAS AVANZADAS
+dos tipos de busquedas: 
+1) buscar texto dentro de un archivo
+2) buscar archivo perdidos dentro del disco
+A)BUSQUEDA DE TEXTO : grep : BUSCA PALABRAS O FRASES DEnTRO DEL ARCHIVO
+grep "palabra_a_buscar" [archivo]
+ejemplo : grep "MODIFICADA" ~/Documentos/UTN/archivo2.txt
+B)BUSQUEDA DE ARCHIVOS O CARPETAS POR SU NOMBRE DENTRO DE SISTEMA:find
+find [donde_buscar] -name "nombre_del_archivo"
+find ~ -name "Texto_l.txt" <- nos dara la ruta donde esta
+

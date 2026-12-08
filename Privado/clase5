@@ -1,0 +1,59 @@
+=========================================================
+	GUIA RAPIDA : GESTION DE ARCHIVOS (UTN - ARCH)
+==========================================================
+1. NAVEGACION
+
+pwd   ---->Donde estoy?(print working Directory)
+ls -l ---->Ver archivos con detalle y colores
+ls -la --->Ir a la Raiz del sistema
+cd /  ----> Ir a carpet personal (/root)
+cd ~
+cd ..
+==========================================================
+2.DIRECTORIOS (Carpetas)
+
+mkdir ---> crea una carpeta
+mkdir -p-> varias carpetas una tras la otra a/b/c
+
+============================================================
+3. ARCHIVOS
+
+touch --> crea archivos x.txt, x.la extension que se ocurra
+cat   --> fila.txt, lo veo 
+===========================================================
+4. BORRAR
+
+rm -->borra un archivo
+rm -r -> borra carpeta y contenido
+===============================================================
+5.COPIAR Y MOVER
+
+cp ->copia a donde lo queiras enviar cp la verga a donde lo quieras enviar
+cp -r -> copia.x a copia_D --> lo copia y le cambia elnombre
+mv --> lo mueve donde le indiques y lo renombra si queres mv origuinal lo muevo a xlugar con el nombre xtal
+=================================================================
+6.ENLACES(LINKS)
+
+SOFT (Simbolico) : ln -s origen link
+    * tenes Documentos/UTN/Linux/Seg_C/Ejercicios entonces creas 
+        ln -s ~/Documentos/UTN/Linux/Seg_C/Ejercicios ~/este_es_el_Link   que nos da el atajo toda la ruta anterior
+    * si romperos el origuinal el link se rompe.
+
+HARD (duro): ln -s origen link , debemos poner bien donde esta si no no funciona
+    modo ejemplo:
+       mkdir -p Documentos/utn/lini/bla/blla/etc <------esta ruta es ahi dentro debe estar
+                 echo"IP=192.168.3.44:80" > /Documentos/Utn/conf_red  asi queda creado
+                 ln -s /Documentos/Utn/conf_red ~/Documentos/Utn/conf_red
+                                                |
+                                              diferencia=~/
+                    Editemos la IP : nano /Docuemtos/Utn/conf_red  <-- cambiemos la ip 
+                   y aqui vemos: cat /tmp/conf_red <-- que la IP cambia
+            SI SE LLEGASE A BORRAR EL ARCHIVO EL LINCK CAMBIARA DE COLOR                 	
+     * es un clon que comparte el mismo espacio
+     * no funciona con carpetas, si BORRAMOS UNO, EL OTRO SOBREVIVIE
+======================================================================
+7. SISTEMA
+
+reboot -----> Reinicia
+poweroff ---> apaga la maquina
+======================================================================

@@ -1,0 +1,162 @@
+                        --------------CLASE 7 ----------
+CREACION DE UN ARCHIVO VACIO (dd) <-- este sera el comando
+esto es para poder simular y practicar las particiones de un disco, crear montages, se ara virtual pero funciona muy bien
+if = origen de los datos = /etc/zero
+of = destino disk_virtual_img
+bs tamano de cada bloque 1M
+count = cantidades de bloques
+
+ dd if=/dev/zero of=~/disk_image.img bs=1M count=1024 <-----ASI SE SE FABRICA EL BLOQUE DE 1gb DE ALMACENAMIENTO BRUTO
+
+----EN ESTE PUNTO ESTAREMOS EN LA TRANSFORMACION DEL ARCHIVO EN UN DISCO          |----------------------------------------------------------------|
+----AQUI ES ES DONDE LINUX CREER QUE EL ARCHIVO ES UN HARWARE.                    |DEBES SABER QUE ESTE ES EL PUNTO DONDE VOLVERAS SI NO MODIFICAS |
+-----A ESTO LO LLAMAMOS ASOCIACION DEL ARCHIVO AL PRIMER CANAL DE BUCLE LIBRE.----| /etc/fstab, debes tener mucho cuidado y utilizar buena tecnica |
+                                                                                  |eso lo vememos mas adentate, PERO TENELO EN CUENTA.             |
+                                                                                  |----------------------------------------------------------------|
+===============================================================================================================================
+CONTINUAMOS ASI:
+
+losetup -f ~/disk_virtual.img <---convertimos el archivo en un componente de harware del sistema
+losetup -a  <-----------------vemos que nombre nos asigno el sistema ---> /dev/loop0 [...]/root/disk_virtual.img <- algo asi
+
+|-------------------------------------------------------------|
+|OFICIALMENTE PARA LINUX ESTO ESTE ARCHIVO ES UN DISCO FISICO,|
+|COMPROBEMOSLO:                                               |
+|lsblk  --> NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS          |
+|loop0 1G <--- comprobacion                                   |
+|---------------------------
+----------------------------------|
+ ---------------PARTICIONADO DE DISCO-----------------
+                                                            |si borras particiones y desmontas y todo e lshow , podes enpezar desde aqui 
+cfdisk  --> divide el disco en partes PARTICIONES
+cfdisk /dev/loop0
+==== aqui nos abre la ventana y usaresmos =====
+
+1. gpt -> new enter-> usamos 500M enter -> write enter -> pide confirmacion le damos yes (si)
+
+CREACION DEL SISTEMA DE ARCHIVOS (mkfs.ext4)
+miramos como esta el disco 
+lsblk <---- deberia aparese pero al no ser fisico no aparese la ramificacion, para que aparesca hacemos
+
+partprobe /dev/loop0 <-- FORZAMOS LA DETECCION DEL KERMEL
+
+lo intalamos EN EL CASO QUE NO LO TENGAMOS 
+pacman -S parted -> listo ya tenemos la Ramificacion -> lsblk -> nos marca loop0p1 y abajo loop01 con 500 mg
+------------------------------
+CREACION DEL SISTEMA DE ARCHIVOS
+
+COMO YA SABEMOS LA PARTICION ESTA VACIA HAY QUE PONERLE ESTANTERIAS, ES COMO UN DEPOSITO VACIO AHORA HAY QUE PONERLE ALGO,
+ESE ALGO SON EL SISTEMA DE ARCHIVOS (ext4) son como estanterias y el comando que se usa para poder formateralo se llama
+
+mksf (Make File System)
+mkfs.ext4 /dev/loop0p1
+
+y asi queda listo, para la verificacion usamos
+
+lsblk -f ok
+
+----sigiente paso----
+AHORA MONTAREMOS LAS PARTICIONES
+
+[[[[NECESITAMOS UN PUNTO DE MONTAGE]]]] : ya que no tenemos letras D, A, etc para darnos cuenta que estamos en tal o tal disco o unidad 
+eso es para poder usar el espacio de los 500 mb, palabra sencilla, DEBEOS ENGANCHARLO a una ((((( CARPETA VACIA ))))))))
+
+DENTRO DE NUESTRO ALBOL DEL SISTEMA Y ES A ESTO!!  A LO QUE LLAMAMOS:
+ 
+PUNTO DE MONTAGE:
+
+LO CREAMOS ASI --> mkdir -p /mnt/mi_disco
+ahora uniremos la particion fisica con la carpeta que acabamos de crear  usando el comando MOUNT |PRONBEMOS PERO CREO QUE HASTA AQUI ESTA ARMADO SI NO CONFI
+                                                                                                 |ETC/FSTAB PORQUE ESTA TODO SOLO FALTAMONTARLO, esta creado mi_diso
+mount /dev/loo0p1 /mnt/mi_disco  < mi_disco = sin .img| CUIADADO este es una carpeta             |pero no esta montado
+                      |mi_disco| es diferente a disk_image.img| CUIDADO EN ESO 
+                      
+VERIFICACION DEL MONTAGE : comando df Disk Free lectura human 
+
+df -h
+en la ultima linea -> /dev/loop0p1 460M 20K 430M 1% /mnt/mi_disco
+
+PRUEBA DE FUEGO -> escribir datos en el disco nuevo
+
+echo "Guardando datos en la particion nueva" > /mnt/mi_disco/prueba.txt
+VERIFICACION
+cat /mnt/mi_disco/prueba.txt
+-----------------------------------
+Si llegasemos a apagar la maquina :
+ESTADO DEL HARWARE SIMULADO 
+
+loop0 = desaparese
+loop0p1 = desaparese
+
+ESTADO DE LA CARPETA EN EL SISTEMA
+
+ mi_disco <------- = es solo una carpeta que se creo para montar el sistema de archivos. 
+ ~/disck_image.img = va a seguir estando,fisicamente con los 500M. los datos no se borran
+ ext4 <----------- = sige grabado en los bits , espera ser usado. 
+----------------------------------------------------------------
+    SI QUISIERAMOS USARLO HARIAMOS ESTO:
+
+1)losetup -f ~/disk_image.img <-----volver a decirle a linux que reconosca el archivo como disco riguido
+
+2)partprobe /dev/loop0 <------------forzar al sistema a escanear las particiones de ese archivo
+
+3)mount /dev/loop0p1 /mnt/mi_disco < volver a montar la particion en la carpeta de forma manual
+==============================================================================================
+TEMA5 = esto es para hacer el montage PERMANENTE para cuando el sistema REINICIE,
+
+el archivo /etc/fstab -> FILE System Table 
+
+EST PARTE ES LA MAS COMPLEJA TENER SUMAMENTE MUCHO CUIDADO SER CONCIENTE Y NO TOCAR POR TOCAR, 
+ESTAR COMPLETAMENTE DESPIERTO Y LUCIDO CON TODOS LOS SENTIDOS PUESTO EN EL TEMA.
+EN ESTE PUNTO NO EXISTE MARGEN DE ERROR, NO PODEMOS VOLVER A ENCENDER EL SISTEMA SI ESTO FALLASE
+
+SI EN ESTE PUNTO REINICIASEMOS EL SISTEMA , TODO LO ECHO DESAPARESE, PORQUE ES TEMPORAL 
+ /MNT/MI_DISCO ESTARIA TOTALMENTE VACIA.
+PARA QUE ESTO SE MONTE AUTOMATICAMENTE AL ENCENDER EL SISTEMA, NECESITAMOS EDITA UN ARCHIVO : /ETC/FSTAB
+
+CADA DISCO REGUISTRADO EN ESTE LUGAR NECESITA 6 COLUMNAS OBLIGATORIAS SEPARADAS POR ESPACIOS
+     1            2             3         4         5        6
+   <file>        <dir>        <type>   <opcion>   <dump>   <pass>
+/dev/loop0p1  /mnt/mi_disco    ext4    default      0        2 <--el 2 es porque es un disco secundario
+
+----------------------------
+La prueba OBLIGATORIA LA SIMULACION DE ARRANQUE SEGURA
+
+1)systemctl daemon-reload
+ 
+umount /mnt/mi_disco < -- desmonta temporalmente LA Particion de la carpeta = desconectas el cable del disco, aseguramos que /mnt/mi_disco 
+
+quede compleamente vacia
+
+si hacemos : df -h veremos que la paticion de 500MB ya no se ven mas en la lista
+
+
+2)mount -a (el simulador)  < --ordenamos que monte todo lo que este anotado dentro de fstab
+
+al tipear mount -a no nos da ningun error significa que podemos resetear el sistema
+VERIFICAMOS OTRA VES con ( df -h )
+
+LA MAGUIA:
+escenario 1 : todo salio bien leyo de arriba abajo y onto todo, arranca el sistema y esta tal cual lo dejamos
+
+escenario 2 : hay error letra etc , sale en pantalla error guigante "unknown filesystem type tal"
+LA GRAN VENTAKJA DE ACERLO ASI: con maquina encendida podemos entrar otra ves a nano /mnt/fstab y
+cambiar el error
+ 
+luego de editar /mnt/fstab podriaamos EJECUTAR
+
+     systemctl daemon-reload, 
+
+esto obliga a systemd a releer el fstab y actualizar su memoria interna en un segundo
+ENTONCES AHORA SI
+
+mount -a 
+
+df -h
+
+
+
+
+
+
+

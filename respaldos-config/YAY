@@ -1,0 +1,32 @@
+
+pacman   solo repositorios ofociales  
+
+yay      Repositorios oficiales + AUR (comunidad)
+
+**No se pelean ni se rompen entre sí.**
+ `yay` de hecho usa `pacman` por debajo para todo lo oficial
+
+QUERES HACER			CON PACMAN	 		CON yay
+Instalar algo oficial    sudo pacman -S nombre     yay -S nombre` también funciona
+Instalar algo del AUR	 X no se puede	   	   yay -S nombre
+Actualizar todo		 sudo pacman -Syu	   yay -Syu actualiza oficial + AUR
+
+Una regla importante:** nunca pongas `sudo` antes de `yay`.
+Solo escribe yay -S nombre sin sudo
+
+====INSTALACION==
+
+# Primero instalas las herramientas necesarias
+si sos user = sudo pacman -S --needed base-devel git
+si sos root =      pacman -S --needed base-devel git
+
+# Descargas yay desde AUR
+git clone https://aur.archlinux.org/yay.git
+cd yay
+makepkg -si
+
+Cuando termine, ya puedes borrar la carpeta `yay` que creamos: `cd .. && rm -rf yay`
+
+Usa **`pacman`** para casi todo es rapido y oficial
+Usa **`yay`** solo cuando `pacman` te diga que no encuentra el programa
+Conviven perfectamente, no hay que elegir uno u otro

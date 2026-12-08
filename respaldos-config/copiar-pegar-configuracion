@@ -1,0 +1,31 @@
+# PARTE 1 ARREGLAR COPIAR-PEGAR Y EL RATON
+
+## �PASO A Configurar VirtualBox (con la máquina APAGADA)
+
+1. Apaga tu Arch Linux por completo: escribe `poweroff` y espera
+2. En la ventana principal de VirtualBox, selecciona tu máquina → **Configuración** (ícono de engranaje)
+3. Ve a: **General → Avanzado**
+4. Cambia **Portapapeles compartido** → a **Bidireccional**
+5. Cambia **Arrastrar y soltar** → a **Bidireccional**
+6. Dale **Aceptar** y enciende tu máquina nuevamente
+
+## �PASO B  Instalar Guest Additions dentro de Arch Linux
+
+Esto es lo que **falta** para que el ratón y el portapapeles funcionen bien:
+
+# Instalar los paquetes necesarios
+pacman -S virtualbox-guest-utils linux-headers
+
+lego, como usas i3 (no usa arranque automático), ejecuta esto para que los servicios funcionen:
+
+# Iniciar los servicios manualmente
+VBoxClient-all
+
+Para que **se inicie solo cada vez que enciendas**, edita tu configuración de i3:
+
+nano ~/.config/i3/config
+
+Y agrega al final esta línea:
+exec --no-startup-id VBoxClient-all
+
+Guarda con `Ctrl+O` → `Enter` → `Ctrl+X` y **reinicia**:

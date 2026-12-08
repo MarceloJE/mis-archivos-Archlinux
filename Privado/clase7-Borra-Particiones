@@ -1,0 +1,32 @@
+DESTRUCCION DE LA CARPETA VIRTUAL DE DISC
+
+umount /mnt/mi_disco  *****************
+
+LIMPIA /etc/fstab
+
+nano /etc/fstab = ponemos  ## en donde corresponda 
+
+AVISAMOS DEL CAMBIO
+
+systemctl daemon-reload
+
+BORRAMOS LA CARPETA FISICA( EL PUNTO DE MONTAGE )
+
+rmdir /mnt/mi_disco  ***********
+
+DESTRUIR LA TABLA DE PARTICIONES ( DEL DISCO VIRTUAL)
+
+cfdisk /dev/loop0
+
+loop0p1 <-- nos posicionamos 
+seleccionamos delete y enter
+selecionamos write = le damos yes
+selecionamos quit = entenr salir
+
+FORZAMOS AL SISTEMA A OLVIDA LA PARTICION
+
+partprobe /dev/loop0
+
+lsblk VEREMOS A loop0 de 1GB vuelve a estar completamente plano SIN RAMIFICACIONES
+
+ASI QUEDA COMPLETAMENTE LIMPIO, VOLVEMOS A CREARLO..

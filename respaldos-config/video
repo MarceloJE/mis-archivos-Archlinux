@@ -1,0 +1,9 @@
+
+xrandr
+xrandr -s 1920x955
+
+entrar nano ~/.config/i3/config
+ abajo de todo 
+exec --no-startup-id xrandr -s 1920x955
+exec --no-startup-id VBoxClient-all
+

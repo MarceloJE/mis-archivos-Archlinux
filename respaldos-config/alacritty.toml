@@ -1,0 +1,28 @@
+[env]
+
+TERM = "alacritty"
+
+[colors.primary]
+
+background = "#1a1a2e"
+foreground =  "#50fa7b"
+dim_foreground = "0xf38ba8"
+
+[colors.normal]
+
+black = '#21222c'
+red =   '#ff5555'
+green = '#50fa7b'
+yellow = '#f1fa8c'
+magenta	= '#ff79c6'
+blue =   '#bd93f9'
+cyan = '#8be9fd'
+white = '#f8f8f2'
+
+[font]
+size = 11.0
+
+[window]
+opacity = 0.8
+padding = { x = 10, y = 10 }
+startup_mode = "Simplefullscreen"

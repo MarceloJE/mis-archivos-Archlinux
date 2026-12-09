@@ -1,0 +1,104 @@
+
+====Listado de pasos, salvatage de sistema====
+
+1. CONFIGURACIÓN DE IDIOMA (locale)
+
+Archivo: `/etc/locale.gen`
+
+en_US.UTF-8 UTF-8
+es_AR.UTF-8 UTF-8
+
+Comandos para aplicar:
+
+locale-gen
+echo "LANG=es_AR.UTF-8" | sudo tee /etc/locale.conf
+--------------------------------------------------------
+
+2. ARCHIVO .bashrc (colores y configuración de terminal)
+
+Ruta: `~/.bashrc`
+
+# Colores para ls
+if [ -f ~/.dircolors ] ; then
+  eval "$(dircolors -b ~/.dircolors)"
+fi
+alias ls='ls --color=auto'
+
+Comando para crearlo:
+
+dircolors -p > ~/.dircolors
+source ~/.bashrc
+--------------------------------------------------------
+
+3. ARCHIVO .bash_profile (arranque de i3)
+
+Ruta: `~/.bash_profile`
+
+if [ -z "$DISPLAY" ] && [[ $(tty) = /dev/tty1 ]]; then
+  exec xinit /usr/bin/i3
+fi
+
+if [ -f ~/.bashrc ]; then
+  . ~/.bashrc
+fi
+--------------------------------------------------------
+
+4. CONFIGURACIÓN DE i3status
+
+Carpeta: `~/.config/i3status/`
+
+mkdir -p ~/.config/i3status
+sudo cp /etc/i3status.conf ~/.config/i3status/config
+
+Sección en tu archivo de i3: `~/.config/i3/config`
+
+bar {
+        status_command i3status
+}
+
+Recargar i3:
+
+--------------------------------------------------------
+
+5. COMANDOS BÁSICOS DE GIT
+
+# Ver estado
+git status
+
+# Traer cambios
+git pull
+
+# Agregar archivos
+git add .
+
+# Guardar cambios
+git commit -m "mensaje"
+
+# Subir a GitHub
+git push
+--------------------------------------------------------
+
+6. SOLUCIÓN RÁPIDA DE PROBLEMAS COMUNES
+
+Problema		comando 
+
+Error de idioma ------->`sudo nano /etc/locale.gen` → descomentar `es_AR.UTF-8` → `sudo locale-gen`
+i3status no arranca ---> cp /etc/i3status.conf ~/.config/i3status/config
+carpeta sin permiso ---> chown -R tu-usuario:tu-usuario nombre-carpeta/
+--------------------------------------------------------
+
+7. ARCHIVOS IMPORTANTES — DÓNDE ESTÁN
+
+que es				donde estan HDP
+configuracion i3 sistema-------> ~/.config/i3/config
+barra de estado abajo   -------> ~/.config/i3status/config
+terminal .bashrc --------------> ~/.bashrc
+Arranque .bash_profile --------> ~/.bash_profile ---estos dos ultimos configuras que queres que haga
+						    cuand arranqca, no se close, deja limpia la pantalla
+Colores de ls ----------------->~/.dircolors
+--------------------------------------------------------
+
+**CONSEJO DE ORO:** Copia todo esto en un archivo de texto en tu escritorio o en tu cuaderno. Así si algo se desconfigura, vienes aquí, copias y listo. No tienes que memorizar nada
+
+
+

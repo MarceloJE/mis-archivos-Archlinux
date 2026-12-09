@@ -1,59 +1,93 @@
-=========================================================
-	GUIA RAPIDA : GESTION DE ARCHIVOS (UTN - ARCH)
-==========================================================
-1. NAVEGACION
+PUNTO1
+CREEMOS UNA COPIA DE ALGUN ARCHIVO GRANDE PARA DARN CUENTA DE COMO SE COMPRIME 
+cp /etc/services ~/root/Documentos/UTN/Txto_largo.txt    <----ESO ES UNA COPIA A ESA RUTA 
+-------------------------------------
+AHORA CREAMOS UNA COPIA COMPRIMIDA 
 
-pwd   ---->Donde estoy?(print working Directory)
-ls -l ---->Ver archivos con detalle y colores
-ls -la --->Ir a la Raiz del sistema
-cd /  ----> Ir a carpet personal (/root)
-cd ~
-cd ..
-==========================================================
-2.DIRECTORIOS (Carpetas)
+gzip -k -f ~/root/Documentos/UTN/Texto_largo.txt , estova a quedar asi Texto_largo.txt.gz mas el origuinal
 
-mkdir ---> crea una carpeta
-mkdir -p-> varias carpetas una tras la otra a/b/c
+-------------------------------------
+AHORA MIREMOS, 
+cat /Docuemtos/UTN/Texto_largo.gz <-- no se ve esta cerrado
+zcat  | ahora se ve, pero entero
 
-============================================================
-3. ARCHIVOS
+zless | se ve paguina por paguina
+---------------------------------------------------
+DESCOMPRESION TIPO A y TIPO B
+A) comando directo   gunzip ~/Documentos/UTN/Texto_largo.txt.gz <- aldescomprimirse desapre el gz
+B) uso de parametros gzip -d ~/Documentos/UTN/Texto_largo.txt.gz
+--------------------------------------------------
+PUNTO 2 : uso de less y zless
+less ~/Documentos/UTN/Texto_largo.txt <- no carga todo el archiv, protege la RAM
+less ~/Documentos/UTN/Texto_largo.txt.gz <- lo mis mo pero mira el archivo comprimido en .gz
+-------------
+PUNTO 3
+man algo, es la ayuda dl programa, ejemplo, 
+aman gzip: aparese todo el manual
+--------------
+PUNTO 4
+lecturas
 
-touch --> crea archivos x.txt, x.la extension que se ocurra
-cat   --> fila.txt, lo veo 
-===========================================================
-4. BORRAR
+head : cabesera lees las lineas que queremos ejemplo > head -n 5 ~/Documentos/UTN/Texto_largo.txr
+tail: lees las lineas  abajo  ejemplo : tail -n 5 ~/Documentos/UTN/Texto_largo.txt
+--------------
+PUNTO 5
+wc : audita archivos de texto, dice cuantas lineas , cuantas palabras o caracteres tiene un documento
+wc -l archivo > CUENTA UNICAMENTE LAS LNEAS, ES EL MAS USADO
+wc -w archivo > CUENTA LAS PALABRAS 
+wc -c archivo > cuentas los caracteres o bytes
+---------------------------
+PUNTO 6: DIFF
+COMPARACION DE ARCHIVOS, son vitales para la revision de archivos de configuracion, ejemplo
+esto es la creacion de un archivo origuinal:
 
-rm -->borra un archivo
-rm -r -> borra carpeta y contenido
-===============================================================
-5.COPIAR Y MOVER
+echo -e "Linea 1 \nlinea 2\nlinea 3" > ~/Documentos/UTN/archivo1.txt  <- lo vamos a crear y enviar a esa direccion
 
-cp ->copia a donde lo queiras enviar cp la verga a donde lo quieras enviar
-cp -r -> copia.x a copia_D --> lo copia y le cambia elnombre
-mv --> lo mueve donde le indiques y lo renombra si queres mv origuinal lo muevo a xlugar con el nombre xtal
-=================================================================
-6.ENLACES(LINKS)
+creamos una copia modificada
+echo -e "Linea 1\nlinea MODIFICADA\nlinea 3" > ~/Documentos/UTN/archivo2.txt
 
-SOFT (Simbolico) : ln -s origen link
-    * tenes Documentos/UTN/Linux/Seg_C/Ejercicios entonces creas 
-        ln -s ~/Documentos/UTN/Linux/Seg_C/Ejercicios ~/este_es_el_Link   que nos da el atajo toda la ruta anterior
-    * si romperos el origuinal el link se rompe.
+COMPARACION DE ESTA MANERA ES COM OSE REALIZA\
+diff ~/Documentos/UTN/archivo1.txt ~/Documentos/UTN/archivo2.txt
+------------------------
+PUNTO 7 : BUSQUEDAS AVANZADAS
+dos tipos de busquedas: 
 
-HARD (duro): ln -s origen link , debemos poner bien donde esta si no no funciona
-    modo ejemplo:
-       mkdir -p Documentos/utn/lini/bla/blla/etc <------esta ruta es ahi dentro debe estar
-                 echo"IP=192.168.3.44:80" > /Documentos/Utn/conf_red  asi queda creado
-                 ln -s /Documentos/Utn/conf_red ~/Documentos/Utn/conf_red
-                                                |
-                                              diferencia=~/
-                    Editemos la IP : nano /Docuemtos/Utn/conf_red  <-- cambiemos la ip 
-                   y aqui vemos: cat /tmp/conf_red <-- que la IP cambia
-            SI SE LLEGASE A BORRAR EL ARCHIVO EL LINCK CAMBIARA DE COLOR                 	
-     * es un clon que comparte el mismo espacio
-     * no funciona con carpetas, si BORRAMOS UNO, EL OTRO SOBREVIVIE
-======================================================================
-7. SISTEMA
+1) buscar texto dentro de un archivo
+2) buscar archivo perdidos dentro del disco
 
-reboot -----> Reinicia
-poweroff ---> apaga la maquina
-======================================================================
+A)BUSQUEDA DE TEXTO : grep : BUSCA PALABRAS O FRASES DEnTRO DEL ARCHIVO
+grep "palabra_a_buscar" [archivo]
+
+ejemplo : grep "MODIFICADA" ~/Documentos/UTN/archivo2.txt
+
+B)BUSQUEDA DE ARCHIVOS O CARPETAS POR SU NOMBRE DENTRO DE SISTEMA:find
+
+find [donde_buscar] -name "nombre_del_archivo"
+find ~ -name "Texto_l.txt" <- nos dara la ruta donde esta
+------------------------
+PUNTO 8 : grep | busquedas basicas 
+
+# Busca la palabra "error" dentro del archivo
+
+	grep "error" registro.txt
+
+# Sin distinguir MAYÚSCULAS/minúsculas
+
+	grep -i "error" registro.txt
+
+# Muestra también el NÚMERO DE LÍNEA donde lo encontró
+
+	grep -n "error" registro.txt
+
+# MUESTRA LAS LÍNEAS que NO tienen esa palabra
+
+	grep -v "comentario" codigo.txt
+
+Búsqueda AVANZADA en TODA una carpeta
+
+# Busca dentro de TODOS los archivos de esta carpeta
+
+	grep -r "palabra" . <--El punto `.` al final significa: **"en esta carpeta y subcarpetas"**
+
+
+

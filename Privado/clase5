@@ -1,5 +1,6 @@
 PUNTO1
 CREEMOS UNA COPIA DE ALGUN ARCHIVO GRANDE PARA DARN CUENTA DE COMO SE COMPRIME 
+
 cp /etc/services ~/root/Documentos/UTN/Txto_largo.txt    <----ESO ES UNA COPIA A ESA RUTA 
 -------------------------------------
 AHORA CREAMOS UNA COPIA COMPRIMIDA 
@@ -89,5 +90,15 @@ Búsqueda AVANZADA en TODA una carpeta
 
 	grep -r "palabra" . <--El punto `.` al final significa: **"en esta carpeta y subcarpetas"**
 
+Comando		Para qué sirve			Ejemplo
+cat-------Ver archivo completo---------> cat archivo.txt
+zcat------Ver archivo comprimido-------> zcat archivo.txt.gz
+less------Leer página por página-------> less archivo.txt
+man-------Leer manual de ayuda---------> man ls
+head------Ver primeras líneas----------> head -n 5 archivo.txt
+tail------Ver últimas líneas-----------> tail -n 3 archivo.txt
+wc--------Contar-----------------------> wc -l archivo.txt
+diff------Comparar---------------------> diff a.txt b.txt
+grep------Buscar-----------------------> grep "busco" archivo.txt
 
 

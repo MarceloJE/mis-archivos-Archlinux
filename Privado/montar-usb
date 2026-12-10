@@ -1,0 +1,18 @@
+verifica que tenes antes de poner la unidad
+
+Ver qué unidades hay ----> lsblk
+otra ves para notar la diferencia
+ lsblk , la fiferencia es la unidad ! huf que paja
+
+creat euna carpeta llamada usb, ponele si es disco lo que te te ocurra si es otro usb usb 2, bue
+
+mkdir -p mnt/usb
+
+montar el usb ---> mount /dev/sdb1(ponele) /mnt/usb <-- listo ya tenes la unidad montada
+cd mnt/usb
+ls -la
+bla bla bla
+
+desmontala al irte
+
+umount /mnt/usb

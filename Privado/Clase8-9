@@ -4,7 +4,7 @@
 default= rw,suid,dev,exec,auto,nouser,async
     
         rw = lectura y escritura                                  |       ro = solo lectura
-        suid = no ignora bit SUID,  seguridad en /home           |       nosuid= ignora
+        suid = no ignora bit SUID,  seguridad en /home            |       nosuid= ignora
 	dev  = no ignora dispositivos, seguridad en /tmp
 	exec = deja ejecutar binarios o programas, /tmp           |       noexec= no lopermite /tmp
 	auto = monta al bootear usb, discos externos. /usb/loop   |       noauto = lo contrario

@@ -1,0 +1,117 @@
+
+	CLAVES DE ARRANQUE PARA OPCIONES, DE ARRANQUE
+      
+default= rw,suid,dev,exec,auto,nouser,async
+    
+        rw = lectura y escritura                                  |       ro = solo lectura
+        suid = no ignora bit SUID,  seguridad en /home           |       nosuid= ignora
+	dev  = no ignora dispositivos, seguridad en /tmp
+	exec = deja ejecutar binarios o programas, /tmp           |       noexec= no lopermite /tmp
+	auto = monta al bootear usb, discos externos. /usb/loop   |       noauto = lo contrario
+	nouser = 
+	async = 
+	x-system-timeout = 10 = espera 10 segundos si no encuentra el disco
+ chattr +i /etc/fstab = blinda en este  caso el fstab
+ chatt -i /etc/fstab = lo librea	
+----------
+clase 8 : procesos
+
+modo foreground = invade pantalla
+
+pstree - p root   la familia
+pc -C sleep -f    la foto
+kill -9 PID
+
+modo background &
+
+pstree -p root
+ps -ef --forest ./ELSCRIP.SH
+top -u root
+kill -9 PID
+pkill -9 -f ./ELNOMBREDELSCCRIPT.SH
+
+syystemctl	star	el sericio se actva
+		stop	 "  "      se detiene
+		enable	 "  "      se activa al cargar el sistema
+		disable  "  "      quueda desactivado al encender el sistema
+		status   "  "      ver si funciona
+---------------------------------------------------------
+CLASE 9 usuarios, grupos, permisos
+
+usuarios
+useradd -m -s /bin/bash pedro lista de usuarios---> /etc/passwd
+         |  |
+         |  le desimos que su terminal sera bash
+        -m  /home/pepe
+passwd pepe = pepe      ----> /etc/shadow
+id pepe 
+grep pedro /etc/passwd 
+grep pedro /etc/group
+a pepe se le asigna un grupo por defecto llamado igual al usuario pedro
+-------------------------------------------------------
+grupos
+groupadd desarrolladores
+groupadd soporte
+
+((((( GRUPO PRINCIPAL  )))) (SOLO A UNO)
+
+usermod -g desarrolladores pedro
+
+(((((( GRUPO SECUNDARIOS)))))) (VARIOS)
+
+usermod -aG soporte pedro
+         ||--->
+         |---->LO AGREGA AQUI Y NO LO SACA DE DESARROLLADORES
+
+((((( LO VAMOS A CAMBIAR DE GRUPO PRINCIPAL ))))))))))) 
+ 
+(((((( LO MOVEMOS A US PROPIO GRUPO ))))))))
+
+      usermod -g pedro pedro
+
+(((((( AHORA LO QUITAMOS DE SOPORTE ))))))))
+
+      gpasswd -d pedro soporte
+
+(((((( BORRAMOS A PEDRO )))))))))))
+
+userdel -r pedro
+         |--->borramos la carpeta /home y todo lo de adentrro
+
+((((((( BORRADO DE GRUPO )))))))
+SOLO SE PUEDE SI : NO ES UN GRUPO PRINCIPAL
+                 : ESTA VACIO
+
+   groupdel desarrolladores
+
+VERIFICACIONES
+
+id usuario
+groups usuario 
+grep usuario /etc/passwd
+grep usuario /etc/group
+
+USUARIOS ------------> /ETC/PASSWD
+CONTRASENAS ---------> /ETC/SHADOW
+GRUPOS  -------------> /ETC/GROUP
+CARPETA PERSONAL ----> /HOME/NOMBRE_USUARIO 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
+

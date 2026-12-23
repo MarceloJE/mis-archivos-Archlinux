@@ -49,6 +49,25 @@ echo -e "Linea 1\nlinea MODIFICADA\nlinea 3" > ~/Documentos/UTN/archivo2.txt
 
 COMPARACION DE ESTA MANERA ES COM OSE REALIZA\
 diff ~/Documentos/UTN/archivo1.txt ~/Documentos/UTN/archivo2.txt
+
+diff -rq carpeta1/ carpeta2/
+
+-r (recursive): Entra en todas las subcarpetas.
+-q (brief): Solo te avisa si los archivos difieren o si uno solo existe en una de las carpetas, sin mostrar las líneas de texto que cambiaron
+
+diff -ru carpeta1/ carpeta2/
+
+-u (unified): Muestra las diferencias en un formato fácil de leer (con signos + y -).
+Consejo: Si sale mucho texto, envíalo a less o agrégale color: diff -ru --color=auto carpeta1/ carpeta2/ | less -R
+
+---------------------------------
+Si tu idea es ver qué se copiaría o actualizaría si quisieras igualar una carpeta con la otra (sin modificar nada todavía):
+rsync -avnc --delete carpeta1/ carpeta2/
+
+-n (dry-run): Hace un simulacro; no toca ni borra ningún archivo.
+-c (checksum): Compara el contenido real de los archivos (no solo la fecha o el tamaño).
+-i (itemize-changes): Si cambias -avnc por -avnic, te muestra códigos al lado de cada archivo indicando si cambió el tamaño, los permisos o el contenido.
+
 ------------------------
 PUNTO 7 : BUSQUEDAS AVANZADAS
 dos tipos de busquedas: 
